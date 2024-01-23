@@ -37,7 +37,7 @@ An adversary who has access to the data ciphertext and the encrypted verificatio
 Given this knowledge, the adversary must have the ability to break AES-256 in SIV mode, AES-256 in EAX mode, and the SHA3-based cSHAKE256 hash function in order to successfully retrieve the correct plaintext without having access to the master secret key. Because Krypton requires a 64 byte (512 bits)  master key, there are approximately `1.34*10^154` combinations of keys that Krypton can be initialized with, making brute-forcing a Krypton ciphertext an insurmountable task.
 
 
-## Using KEM Keys with Krypton
+## KEM Shared Secrets
 
 As per the NIST requirement for algorithm candidates to the Post-Quantum Cryptography standardization process, all Key Encapsulation Mechanism algorithms must output their shared secrets as 32 bytes (256 bits) long, even if the algorithm is capable of producing longer shared secrets. As you might have imagined, this produces a disconnect between the length of the KEM shared secrets and the secret key length expected by the Krypton cipher.
 
