@@ -1,5 +1,3 @@
-# The Krypton Cipher
-
 ## Description 
 
 Krypton is a symmetric cipher based on AES-256. It employs an additional step of obfuscating the plaintext by XOR-ing it with the output of a keyed cSHAKE256 hash function before encrypting the produced intermediary text with AES-256 in EAX mode to produce the final ciphertext. Once data encryption has finished, Krypton encrypts the nonce and the authentication tag of the data cipher with AES-256 in deterministic SIV mode acting as a key wrapper, producing an encrypted verification data packet. Krypton can facilitate automatic padding of input plaintext to a specified chunk size, if chunked processing has been enabled, which is useful for encrypting large files.
