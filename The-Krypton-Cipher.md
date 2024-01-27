@@ -1,6 +1,23 @@
+## Table of Contents
+
+1. [Description](#description)
+2. [Algorithms and Their Purposes](#algorithms-and-their-purposes)
+    1. [cSHAKE256](#cshake256)
+    2. [AES-256 in EAX Mode](#aes-256-in-eax-mode)
+    3. [AES-256 in SIV Mode](#aes-256-in-siv-mode)
+    4. [KKDF (KMAC-KDF)](#kkdf-kmac-kdf)
+3. [Security Rationale](#security-rationale)
+4. [KEM Shared Secrets](#security-rationale)
+
+<br/>
+
+
 ## Description 
 
 Krypton is a symmetric cipher based on AES-256. It employs an additional step of obfuscating the plaintext by XOR-ing it with the output of a keyed cSHAKE256 hash function before encrypting the produced intermediary text with AES-256 in EAX mode to produce the final ciphertext. Once data encryption has finished, Krypton encrypts the nonce and the authentication tag of the data cipher with AES-256 in deterministic SIV mode acting as a key wrapper, producing an encrypted verification data packet. Krypton can facilitate automatic padding of input plaintext to a specified chunk size, if chunked processing has been enabled, which is useful for encrypting large files.
+
+[Back to Top](#table-of-contents)
+<br/><br/>
 
 
 ## Algorithms and Their Purposes
@@ -24,6 +41,9 @@ Krypton is a symmetric cipher based on AES-256. It employs an additional step of
   - Keying the AES-256 cipher in EAX mode for data encryption after the data has been masked with cSHAKE256.
   - Keying the AES-256 cipher in SIV mode for encrypting the nonce and authentication tag of the data cipher.
 
+[Back to Top](#table-of-contents)
+<br/><br/>
+
 
 ## Security Rationale
 
@@ -36,6 +56,9 @@ An adversary who has access to the data ciphertext and the encrypted verificatio
 
 Given this knowledge, the adversary must have the ability to break AES-256 in SIV mode, AES-256 in EAX mode, and the SHA3-based cSHAKE256 hash function in order to successfully retrieve the correct plaintext without having access to the master secret key. Because Krypton requires a 64 byte (512 bits)  master key, there are approximately `1.34*10^154` combinations of keys that Krypton can be initialized with, making brute-forcing a Krypton ciphertext an insurmountable task.
 
+[Back to Top](#table-of-contents)
+<br/><br/>
+
 
 ## KEM Shared Secrets
 
@@ -44,3 +67,6 @@ As per the NIST requirement for algorithm candidates to the Post-Quantum Cryptog
 The solution is to transform 32-byte KEM shared secrets with Argon2 KDF into 64-byte secret keys using a memory cost of at least 1 GB. This results in about `1.158*10^77` GB of memory which will be required in total to brute-force all possible combinations of 32-byte input keys, which is an astronomically unattainable amount of RAM memory. QuantCrypt uses 1GB of memory cost for Argon2 in the KryptonKEM class by default, which introduces about 0.25 seconds of delay into the cipher process. When deriving secret keys from low-entropy sources like user passwords, such low delay would be unacceptable. Because KEM shared secrets are high-entropy and may have `2^256` combinations, the lower delay in this context does not impact the security factor of the Argon2 function in a relevant amount. It is also possible to override the default Argon2 security parameters of the KryptonKEM class.
 
 _**Note:**_ You can extend 32-byte keys into 64-byte keys using regular hash functions like SHA3-512, but doing so does not introduce any significant cost factor into the key derivation process and therefore is not recommended, as it would reduce the security of the Krypton cipher to 32-byte key lengths. If you want to use a symmetric cipher which uses 32-byte secret keys, you might as well use raw AES-256 directly without the Krypton overhead.
+
+[Back to Top](#table-of-contents)
+<br/><br/>
