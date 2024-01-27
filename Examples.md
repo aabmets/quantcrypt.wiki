@@ -1,5 +1,3 @@
-# Examples
-
 ## Table of Contents
 
 1. [Key Encapsulation Mechanisms](#key-encapsulation-mechanisms)
