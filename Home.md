@@ -25,4 +25,4 @@
     * [Key Derivation Functions](https://github.com/aabmets/quantcrypt/wiki/Code-Examples#key-derivation-functions)
         * [Argon2Hash for Comparing Password Hashes](https://github.com/aabmets/quantcrypt/wiki/Code-Examples#argon2hash-for-comparing-password-hashes)
         * [Argon2Key for High-Cost Key Derivation](https://github.com/aabmets/quantcrypt/wiki/Code-Examples#argon2key-for-high-cost-key-derivation)
-    * [KKDF for Fast Key Derivation](https://github.com/aabmets/quantcrypt/wiki/Code-Examples#kkdf-for-fast-key-derivation)
+        * [KKDF for Fast Key Derivation](https://github.com/aabmets/quantcrypt/wiki/Code-Examples#kkdf-for-fast-key-derivation)
