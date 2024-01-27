@@ -2,10 +2,15 @@
 
 1. [Key Encapsulation Mechanisms](#key-encapsulation-mechanisms)
 2. [Digital Signature Schemes](#digital-signature-schemes)
-3. [Krypton Cipher](#krypton-cipher)
-    1. [Krypton Class for Basic Operation](#krypton-class-for-basic-operation)
-    2. [KryptonFile Class for Symmetric File Encryption](#kryptonfile-class-for-symmetric-file-encryption)
-    3. [KryptonKEM Class for Asymmetric File Encryption](#kryptonkem-class-for-asymmetric-file-encryption)
+3. [The Krypton Cipher](#the-krypton-cipher)
+    1. [Krypton for Basic Encryption](#krypton-for-basic-encryption)
+    2. [KryptonFile for Symmetric File Encryption](#kryptonfile-for-symmetric-file-encryption)
+    3. [KryptonKEM for Asymmetric File Encryption](#kryptonkem-for-asymmetric-file-encryption)
+4. [Key Derivation Functions](#key-derivation-functions)
+    1. [Argon2Hash for Comparing Password Hashes](#argon2hash-for-comparing-password-hashes)
+    2. [Argon2Key for High-Cost Key Derivation](#argon2key-for-high-cost-key-derivation)
+    3. [KKDF for Fast Key Derivation](#kkdf-for-fast-key-derivation)
+
 
 <br/>
 
@@ -30,6 +35,7 @@ cipher_text, shared_secret = kem.encaps(public_key)
 # original shared_secret from the cipher_text bytes.
 shared_secret_copy = kem.decaps(secret_key, cipher_text)
 
+# Check that the shared secrets match
 assert shared_secret_copy == shared_secret
 ```
 
@@ -63,9 +69,9 @@ dss.verify(public_key, message, signature)
 <br/><br/>
 
 
-## Krypton Cipher
+## The Krypton Cipher
 
-### Krypton Class for Basic Operation
+### Krypton for Basic Encryption
 
 [Link to Krypton Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py)
 
@@ -82,10 +88,10 @@ krypton = Krypton(secret_key)
 # Encrypt the plaintext and generate the verification data packet.
 krypton.begin_encryption()
 ciphertext = krypton.encrypt(plaintext)
-vdp = krypton.finish_encryption()
+verif_dp = krypton.finish_encryption()
 
 # Decrypt the plaintext and verify its validity in finish_decryption call.
-krypton.begin_decryption(digest)
+krypton.begin_decryption(verif_dp)
 plaintext_copy = krypton.decrypt(ciphertext)
 krypton.finish_decryption()
 
@@ -96,7 +102,7 @@ assert plaintext_copy == plaintext
 <br/><br/>
 
 
-### KryptonFile Class for Symmetric File Encryption
+### KryptonFile for Symmetric File Encryption
 
 [Link to KryptonFile Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py)
 
@@ -130,11 +136,12 @@ plaintext_data = krypton.decrypt_to_memory(ciphertext_file)
 <br/><br/>
 
 
-### KryptonKEM Class for Asymmetric File Encryption
+### KryptonKEM for Asymmetric File Encryption
 
 [Link to KryptonKEM Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_kem.py)
 
 ```python
+from pathlib import Path
 from quantcrypt.kem import Kyber
 from quantcrypt.cipher import KryptonKEM
 
@@ -166,3 +173,83 @@ plaintext_data = krypton.decrypt_to_memory(secret_key, ciphertext_file)
 [Back to Top](#table-of-contents)
 <br/><br/>
 
+
+## Key Derivation Functions
+
+### Argon2Hash for Comparing Password Hashes
+
+[Link to Argon2Hash Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55)
+
+```python
+from quantcrypt.kdf import Argon2
+
+strong_password = "A8c7hBBTnVC90kP5AIe2"
+
+# Generate the hash of the users password to be stored into a database
+a1 = Argon2.Hash(strong_password)
+
+# Verify the login password with the password hash from the database
+a2 = Argon2.Hash(strong_password, a1.public_hash)
+assert a2.verified is True
+
+# Argon2 asserts user password strength with the zxcvbn library.
+# The following line raises quantcrypt.errors.KDFWeakPasswordError:
+Argon2.Hash("my_weak_password")
+
+# You can disable the password minimum strength requirement:
+Argon2.Hash("my_weak_password", min_years=0)
+Argon2.Hash(b"my_weak_password")  # bytes
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### Argon2Key for High-Cost Key Derivation
+
+[Link to Argon2Key Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133)
+
+```python
+import secrets
+from quantcrypt.kdf import Argon2
+from quantcrypt.cipher import Krypton
+
+secret_key = secrets.token_bytes(32)
+
+# Expand a 32 byte secret key into a 64 byte secret key:
+argon = Argon2.Key(secret_key)
+
+# Use the 64 byte secret key to key the Krypton cipher:
+krypton = Krypton(argon.secret_key)
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### KKDF for Fast Key Derivation
+
+[Link to KKDF Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py)
+
+```python
+import secrets
+from quantcrypt.kdf import KKDF
+
+# Obtain a master secret key
+secret_key = secrets.token_bytes(64)
+
+# Derive the keys
+keys = KKDF(
+    master=secret_key, 
+    key_len=64, 
+    num_keys=1
+)
+
+# Sanity check
+assert isinstance(keys, tuple)
+assert isinstance(keys[0], bytes)
+assert len(keys[0]) == 64
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
