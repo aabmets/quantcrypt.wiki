@@ -23,7 +23,6 @@
     * [PQAVariant](#pqavariant)
     * [SignedFile](#signedfile)
     * [ChunkSize](#chunksize)
-6. [Links to Source Code](#links-to-source-code)
 
 <br/>
 
@@ -648,82 +647,6 @@ class ChunkSizeMB(dict):
     def __init__(self, size: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) -> None:
         """Converts the size input argument value of megabytes to bytes."""
 ```
-
-[Back to Top](#table-of-contents)
-<br/><br/>
-
-
-## Links to Source Code
-
-All components are defined in the `quantcrypt/internal` subpath.
-
-<table>
-  <tr>
-    <th>Component</th>
-    <th>Link</th>
-  </tr>
-  <tr>
-    <td>KEM</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem.py">pqa/kem.py</a></td>
-  </tr>
-  <tr>
-    <td>DSS</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py">pqa/dss.py</a></td>
-  </tr>
-  <tr>
-    <td>Krypton</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py">cipher/krypton.py</a></td>
-  </tr>
-  <tr>
-    <td>KryptonFile</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py">cipher/krypton_file.py</a></td>
-  </tr>
-  <tr>
-    <td>KryptonKEM</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_kem.py">cipher/krypton_kem.py</a></td>
-  </tr>
-  <tr>
-    <td>Argon2</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a>
-  </td>
-  <tr>
-    <td>Argon2Hash</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a></td>
-  </tr>
-  <tr>
-    <td>Argon2Key</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a></td>
-  </tr>
-  <tr>
-    <td>KKDF</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py">kdf/kmac_kdf.py</a></td>
-  </tr>
-  <tr>
-    <td>DecryptedFile</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py">cipher/krypton_file.py</a></td>
-  </tr>
-  <tr>
-    <td>MemCost</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/common.py">kdf/common.py</a></td>
-  </tr>
-  <tr>
-    <td>KDFParams</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/common.py">kdf/common.py</a></td>
-  </tr>
-  <tr>
-    <td>PQAVariant</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/common.py">pqa/common.py</a></td>
-  </tr>
-  <tr>
-    <td>SignedFile</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py">pqa/dss.py</a></td>
-  </tr>
-  <tr>
-    <td>ChunkSize</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/chunksize.py">chunksize.py</a></td>
-  </tr>
-</table>
-
 
 [Back to Top](#table-of-contents)
 <br/><br/>
