@@ -684,19 +684,43 @@ All components are defined in the `quantcrypt/internal` subpath.
   </tr>
   <tr>
     <td>Argon2</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L210">kdf/argon2_kdf.py#L210</a>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a>
   </td>
   <tr>
     <td>Argon2Hash</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55">kdf/argon2_kdf.py#L55</a></td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a></td>
   </tr>
   <tr>
     <td>Argon2Key</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133">kdf/argon2_kdf.py#L133</a></td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py">kdf/argon2_kdf.py</a></td>
   </tr>
   <tr>
     <td>KKDF</td>
     <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py">kdf/kmac_kdf.py</a></td>
+  </tr>
+  <tr>
+    <td>DecryptedFile</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py">cipher/krypton_file.py</a></td>
+  </tr>
+  <tr>
+    <td>MemCost</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/common.py">kdf/common.py</a></td>
+  </tr>
+  <tr>
+    <td>KDFParams</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/common.py">kdf/common.py</a></td>
+  </tr>
+  <tr>
+    <td>PQAVariant</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/common.py">pqa/common.py</a></td>
+  </tr>
+  <tr>
+    <td>SignedFile</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py">pqa/dss.py</a></td>
+  </tr>
+  <tr>
+    <td>ChunkSize</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/chunksize.py">chunksize.py</a></td>
   </tr>
 </table>
 
