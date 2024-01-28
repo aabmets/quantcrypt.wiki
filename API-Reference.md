@@ -12,16 +12,23 @@
     * [KryptonFile](#kryptonfile)
     * [KryptonKEM](#kryptonkem)
 4. [Key Derivation Functions](#key-derivation-functions)
+    * [Argon2](#argon2)
     * [Argon2Hash](#argon2hash)
     * [Argon2Key](#argon2key)
     * [KKDF](#kkdf)
+5. [Utilities](#various-utils)
+    * [DecryptedFile](#decryptedfile)
+    * [MemCost](#memcost)
+    * [KDFParams](#kdfparams)
+    * [PQAVariant](#pqavariant)
+    * [SignedFile](#signedfile)
+    * [ChunkSize](#chunksize)
+6. [Links to Source Code](#links-to-source-code)
 
 <br/>
 
 
 ## Key Encapsulation Mechanisms
-
-[Link to KEM Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem.py)
 
 ### Kyber
 
@@ -57,8 +64,6 @@ class Kyber(BaseKEM):
 
 
 ## Digital Signature Schemes
-
-[Link to DSS Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py)
 
 ### Dilithium
 
@@ -298,8 +303,6 @@ class SmallSphincs(BaseDSS):
 
 ## The Krypton Cipher
 
-[Link to Krypton Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py)
-
 ### Krypton
 
 ```python
@@ -461,9 +464,19 @@ class KryptonKEM:
 
 ## Key Derivation Functions
 
-### Argon2Hash
+### Argon2
 
-[Link to Argon2Hash Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55)
+```python
+class Argon2:
+    Hash = Argon2Hash
+    Key = Argon2Key
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### Argon2Hash
 
 ```python
 class Argon2Hash(BaseArgon2):
@@ -491,8 +504,6 @@ class Argon2Hash(BaseArgon2):
 
 ### Argon2Key
 
-[Link to Argon2Key Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133)
-
 ```python
 class Argon2Key(BaseArgon2):
     secret_key: Optional[bytes] = None
@@ -518,8 +529,6 @@ class Argon2Key(BaseArgon2):
 
 ### KKDF
 
-[Link to KKDF Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py)
-
 ```python
 class KKDF:
     def __new__(
@@ -536,6 +545,161 @@ class KKDF:
         Returns the generated keys as a tuple of bytes.
         """
 ```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+## Utilities
+
+### DecryptedFile
+
+```python
+@dataclass
+class DecryptedFile:
+    plaintext: bytes
+    header: bytes
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### MemCost
+
+```python
+class MemCost:
+    MB = MemCostMB
+    GB = MemCostGB
+
+class MemCostMB(dict):
+    def __init__(self, size: Literal[32, 64, 128, 256, 512]) -> None:
+        """Converts the size input argument value of megabytes to kilobytes."""
+
+class MemCostGB(dict):
+    def __init__(self, size: Literal[1, 2, 3, 4, 5, 6, 7, 8]) -> None:
+        """Converts the size input argument value of gigabytes to kilobytes."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### KDFParams
+
+```python
+class KDFParams(DotMap):
+    def __init__(
+            self,
+            memory_cost: MemCostMB | MemCostGB,
+            parallelism: int,
+            time_cost: int,
+            hash_len: int = 32,
+            salt_len: int = 32
+        ) -> None:
+        """
+        Custom parameters for altering the security
+        level of key derivation functions.
+        """
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### PQAVariant
+
+```python
+class PQAVariant(Enum):
+    CLEAN = "clean"
+    AVX2 = "avx2"
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### SignedFile
+
+```python
+@dataclass
+class SignedFile:
+    algo_name: str
+    signature: bytes
+    file_digest: bytes
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### ChunkSize
+
+```python
+class ChunkSize:
+    KB = ChunkSizeKB
+    MB = ChunkSizeMB
+
+class ChunkSizeKB(dict):
+    def __init__(self, size: Literal[1, 2, 4, 8, 16, 32, 64, 128, 256]) -> None:
+        """Converts the size input argument value of kilobytes to bytes."""
+
+class ChunkSizeMB(dict):
+    def __init__(self, size: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) -> None:
+        """Converts the size input argument value of megabytes to bytes."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+## Links to Source Code
+
+All components are defined in the `quantcrypt/internal` subpath.
+
+<table>
+  <tr>
+    <th>Component</th>
+    <th>Link</th>
+  </tr>
+  <tr>
+    <td>KEM</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem.py">pqa/kem.py</a></td>
+  </tr>
+  <tr>
+    <td>DSS</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py">pqa/dss.py</a></td>
+  </tr>
+  <tr>
+    <td>Krypton</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py">cipher/krypton.py</a></td>
+  </tr>
+  <tr>
+    <td>KryptonFile</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py">cipher/krypton_file.py</a></td>
+  </tr>
+  <tr>
+    <td>KryptonKEM</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_kem.py">cipher/krypton_kem.py</a></td>
+  </tr>
+  <tr>
+    <td>Argon2</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L210">kdf/argon2_kdf.py#L210</a>
+  </td>
+  <tr>
+    <td>Argon2Hash</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55">kdf/argon2_kdf.py#L55</a></td>
+  </tr>
+  <tr>
+    <td>Argon2Key</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133">kdf/argon2_kdf.py#L133</a></td>
+  </tr>
+  <tr>
+    <td>KKDF</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py">kdf/kmac_kdf.py</a></td>
+  </tr>
+</table>
+
 
 [Back to Top](#table-of-contents)
 <br/><br/>
