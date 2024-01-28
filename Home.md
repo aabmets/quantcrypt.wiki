@@ -55,3 +55,7 @@
         * [ChunkSize](#chunksize)
 
 <br/>
+
+4. [Links to Source Code](https://github.com/aabmets/quantcrypt/wiki/Links-to-Source-Code)
+
+<br/>
