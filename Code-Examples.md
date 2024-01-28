@@ -2,6 +2,8 @@
 
 1. [Key Encapsulation Mechanisms](#key-encapsulation-mechanisms)
 2. [Digital Signature Schemes](#digital-signature-schemes)
+    * [Sign and Verify Arbitrary Data](#sign-and-verify-arbitrary-data)
+    * [Sign and Verify Files](#sign-and-verify-files)
 3. [The Krypton Cipher](#the-krypton-cipher)
     * [Krypton for Basic Encryption](#krypton-for-basic-encryption)
     * [KryptonFile for Symmetric File Encryption](#kryptonfile-for-symmetric-file-encryption)
@@ -43,8 +45,10 @@ assert shared_secret_copy == shared_secret
 
 ## Digital Signature Schemes
 
+#### Sign and Verify Arbitrary Data
+
 ```python
-from quantcrypt.dss import Dilithium, Falcon, FastSphincs, SmallSphincs
+from quantcrypt.dss import Dilithium
 
 # First, we create an instance of a DSS algorithm
 # and also define a message to be signed.
@@ -59,6 +63,27 @@ signature = dss.sign(secret_key, message)
 
 # Finally, we use the public_key to verify the validity of the signature.
 dss.verify(public_key, message, signature)
+```
+
+#### Sign and Verify Files
+
+```python
+from pathlib import Path
+from quantcrypt.dss import Dilithium
+
+# First, we create an instance of a DSS algorithm 
+# and obtain a path to the file to be signed.
+dss = Dilithium()
+file_path = Path("/absolute/path/to/target/file.any")
+
+# Next, we generate a PK and SK pair.
+public_key, secret_key = kem.keygen()
+
+# Then, we use the secret_key to sign the file.
+signed_file = dss.sign_file(secret_key, file_path)
+
+# Finally, we use the public_key to verify the validity of the signature.
+dss.verify_file(public_key, file_path, signed_file.signature)
 ```
 
 [Back to Top](#table-of-contents)
