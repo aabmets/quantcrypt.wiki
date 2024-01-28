@@ -11,6 +11,10 @@
     * [Krypton](#Krypton)
     * [KryptonFile](#kryptonfile)
     * [KryptonKEM](#kryptonkem)
+4. [Key Derivation Functions](#key-derivation-functions)
+    * [Argon2Hash](#argon2hash)
+    * [Argon2Key](#argon2key)
+    * [KKDF](#kkdf)
 
 <br/>
 
@@ -448,6 +452,88 @@ class KryptonKEM:
         ciphertext data from the encrypted file and writes the plaintext 
         into memory. **Note:** Do NOT decrypt huge files (>100MB) into 
         memory, use your best judgement.
+        """
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+## Key Derivation Functions
+
+### Argon2Hash
+
+[Link to Argon2Hash Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55)
+
+```python
+class Argon2Hash(BaseArgon2):
+    public_hash: Optional[str] = None
+    rehashed: bool = False
+    verified: bool = False
+
+    def __init__(
+            self,
+            password: str | bytes,
+            verif_hash: str | bytes = None,
+            *,
+            min_years: int = 1,
+            params: KDFParams = None
+	) -> None:
+        """
+        Computes the Argon2 hash immediately on class 
+        instantiation using the provided parameters.
+        """
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### Argon2Key
+
+[Link to Argon2Key Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133)
+
+```python
+class Argon2Key(BaseArgon2):
+    secret_key: Optional[bytes] = None
+    public_salt: Optional[str] = None
+
+    def __init__(
+            self,
+            password: str | bytes,
+            public_salt: str | bytes = None,
+            *,
+            min_years: int = 10,
+            params: KDFParams = None
+	) -> None:
+        """
+        Computes the Argon2 derived secret key immediately on 
+        class instantiation using the provided parameters.
+        """
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### KKDF
+
+[Link to KKDF Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py)
+
+```python
+class KKDF:
+    def __new__(
+            cls,
+            master: bytes,
+            key_len: int = 32,
+            num_keys: int = 1,
+            salt: bytes = None,
+            context: bytes = None
+	) -> tuple[bytes, ...]:
+        """
+        Computes the KMAC-KDF derived secret keys immediately 
+        on class instantiation using the provided parameters. 
+        Returns the generated keys as a tuple of bytes.
         """
 ```
 
