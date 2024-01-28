@@ -2,10 +2,10 @@
 
 1. [Description](#description)
 2. [Algorithms and Their Purposes](#algorithms-and-their-purposes)
-    1. [cSHAKE256](#cshake256)
-    2. [AES-256 in EAX Mode](#aes-256-in-eax-mode)
-    3. [AES-256 in SIV Mode](#aes-256-in-siv-mode)
-    4. [KKDF (KMAC-KDF)](#kkdf-kmac-kdf)
+    * [cSHAKE256](#cshake256)
+    * [AES-256 in EAX Mode](#aes-256-in-eax-mode)
+    * [AES-256 in SIV Mode](#aes-256-in-siv-mode)
+    * [KKDF (KMAC-KDF)](#kkdf-kmac-kdf)
 3. [Security Rationale](#security-rationale)
 4. [KEM Shared Secrets](#security-rationale)
 
