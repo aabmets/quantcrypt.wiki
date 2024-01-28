@@ -3,13 +3,13 @@
 1. [Key Encapsulation Mechanisms](#key-encapsulation-mechanisms)
 2. [Digital Signature Schemes](#digital-signature-schemes)
 3. [The Krypton Cipher](#the-krypton-cipher)
-    1. [Krypton for Basic Encryption](#krypton-for-basic-encryption)
-    2. [KryptonFile for Symmetric File Encryption](#kryptonfile-for-symmetric-file-encryption)
-    3. [KryptonKEM for Asymmetric File Encryption](#kryptonkem-for-asymmetric-file-encryption)
+    * [Krypton for Basic Encryption](#krypton-for-basic-encryption)
+    * [KryptonFile for Symmetric File Encryption](#kryptonfile-for-symmetric-file-encryption)
+    * [KryptonKEM for Asymmetric File Encryption](#kryptonkem-for-asymmetric-file-encryption)
 4. [Key Derivation Functions](#key-derivation-functions)
-    1. [Argon2Hash for Comparing Password Hashes](#argon2hash-for-comparing-password-hashes)
-    2. [Argon2Key for High-Cost Key Derivation](#argon2key-for-high-cost-key-derivation)
-    3. [KKDF for Fast Key Derivation](#kkdf-for-fast-key-derivation)
+    * [Argon2Hash for Comparing Password Hashes](#argon2hash-for-comparing-password-hashes)
+    * [Argon2Key for High-Cost Key Derivation](#argon2key-for-high-cost-key-derivation)
+    * [KKDF for Fast Key Derivation](#kkdf-for-fast-key-derivation)
 
 <br/>
 
