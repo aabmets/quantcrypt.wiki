@@ -7,6 +7,10 @@
     * [Falcon](#falcon)
     * [FastSphincs](#fastsphincs)
     * [SmallSphincs](#smallsphincs)
+3. [The Krypton Cipher](#the-krypton-cipher)
+    * [Krypton](#Krypton)
+    * [KryptonFile](#kryptonfile)
+    * [KryptonKEM](#kryptonkem)
 
 <br/>
 
@@ -20,6 +24,9 @@
 ```python
 class Kyber(BaseKEM):
     variant: PQAVariant
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Kyber instance with C extension binaries."""
 
     @property
     def param_sizes(self) -> KEMParamSizes: 
@@ -54,6 +61,9 @@ class Kyber(BaseKEM):
 ```python
 class Dilithium(BaseDSS):
     variant: PQAVariant
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Dilithium instance with C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -111,6 +121,9 @@ class Dilithium(BaseDSS):
 class Falcon(BaseDSS):
     variant: PQAVariant
 
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Falcon instance with C extension binaries."""
+
     @property
     def param_sizes(self) -> DSSParamSizes: 
         """Returns the size of the params of this DSS algorithm."""
@@ -166,6 +179,9 @@ class Falcon(BaseDSS):
 ```python
 class FastSphincs(BaseDSS):
     variant: PQAVariant
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the FastSphincs instance with C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -223,6 +239,9 @@ class FastSphincs(BaseDSS):
 class SmallSphincs(BaseDSS):
     variant: PQAVariant
 
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the SmallSphincs instance with C extension binaries."""
+
     @property
     def param_sizes(self) -> DSSParamSizes: 
         """Returns the size of the params of this DSS algorithm."""
@@ -267,6 +286,169 @@ class SmallSphincs(BaseDSS):
 
     def dearmor(self, armored_key: str) -> bytes:
         """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+## The Krypton Cipher
+
+[Link to Krypton Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py)
+
+### Krypton
+
+```python
+class Krypton:
+    def __init__(
+            self, 
+            secret_key: bytes, 
+            context: bytes = b'', 
+            chunk_size: ChunkSize.Atd = None
+        ) -> None:
+        """
+        Creates a new Krypton instance for encrypting and/or decrypting
+        multiple messages with the same secret key and configuration.
+        """
+
+    def flush(self) -> None:
+        """Resets the ciphers internal state."""
+
+    def begin_encryption(self, header: bytes = b'') -> None:
+        """Prepares the Krypton instance for encryption mode."""
+
+    def encrypt(self, plaintext: bytes) -> bytes:
+        """Encrypts plaintext into ciphertext."""
+
+    def finish_encryption(self) -> bytes:
+        """Finalizes the encryption process."""
+
+    def begin_decryption(self, verif_data: bytes, header: bytes = b'') -> None:
+        """Prepares the Krypton instance for decryption mode."""
+
+    def decrypt(self, ciphertext: bytes) -> bytes:
+        """Decrypts ciphertext into plaintext."""
+
+    def finish_decryption(self) -> None:
+        """Finalizes the decryption process."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### KryptonFile
+
+```python
+class KryptonFile:
+    def __init__(
+            self, 
+            secret_key: bytes, 
+            context: bytes = b'', 
+            callback: Optional[Callable] = None, 
+            chunk_size: ChunkSize.Atd = None
+        ) -> None:
+        """
+        Creates a new KryptonFile instance for encrypting and/or decrypting multiple
+        files of arbitrary sizes with the same secret key using the same configuration.
+        """
+
+    def encrypt(
+            self, 
+            data_file: str | Path, 
+            output_file: str | Path, 
+            header: bytes = b''
+        ) -> None:
+        """
+        Reads plaintext from the `data_file` in chunks and encrypts them into
+        ciphertext, writing the encrypted ciphertext chunks into the output_file.
+        The header data is also written into the `output_file`.
+        """
+
+    def decrypt_to_file(
+            self, 
+            encrypted_file: str | Path, 
+            output_file: str | Path
+        ) -> bytes:
+        """
+        Reads ciphertext from the `encrypted_file` in chunks and decrypts them
+        into plaintext, writing the decrypted plaintext chunks into the output_file.
+        """
+
+    def decrypt_to_memory(self, encrypted_file: str | Path) -> DecryptedFile:
+        """
+        Reads ciphertext from the `encrypted_file` in chunks and decrypts
+        them into plaintext, storing the entire decrypted plaintext into memory.
+        """
+
+    @classmethod
+    def read_file_header(cls, encrypted_file: str | Path) -> bytes:
+        """Reads the header bytes from a Krypton ciphertext file."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### KryptonKEM
+
+```python
+class KryptonKEM:
+    def __init__(
+            self, 
+            kem_class: Type[BaseKEM],
+            kdf_params: KDFParams = None,
+            context: bytes = b"quantcrypt",
+            callback: Optional[Callable] = None, 
+            chunk_size: ChunkSize.Atd = None
+        ) -> None:
+        """
+        Creates a new KryptonKEM instance for encrypting and/or decrypting
+        multiple files of arbitrary sizes with KEM public and private keys
+        using the same configuration. Internally uses **KryptonFile** class.
+        """
+
+    def encrypt(
+            self, 
+            public_key: str | bytes,
+            data_file: str | Path, 
+            output_file: str | Path
+        ) -> None:
+        """
+        Encapsulates the provided public_key into a shared secret, which is
+        transformed with Argon2.Key into a 64 byte key for the KryptonFile class.
+        Then, encrypts the plaintext data from the data_file and writes it into 
+        the output_file along with any necessary metadata to decrypt the file 
+        with the secret_key of the KEM keypair.
+        """
+
+    def decrypt_to_file(
+            self, 
+            secret_key: str | bytes,
+            encrypted_file: str | Path, 
+            output_file: str | Path = None
+        ) -> bytes:
+        """
+        Decapsulates the shared secret from the file metadata using the 
+        provided KEM secret key, which is then transformed with Argon2.Key
+        into a 64 byte key for the KryptonFile class. Then, decrypts the
+        ciphertext data from the encrypted file and writes the plaintext 
+        into the output_file, recreating the original plaintext file.
+        """
+
+    def decrypt_to_memory(
+            self, 
+            secret_key: str | bytes, 
+            encrypted_file: str | Path
+        ) -> DecryptedFile:
+        """
+        Decapsulates the shared secret from the file metadata using the 
+        provided KEM secret key, which is then transformed with Argon2.Key
+        into a 64 byte key for the KryptonFile class. Then, decrypts the
+        ciphertext data from the encrypted file and writes the plaintext 
+        into memory. **Note:** Do NOT decrypt huge files (>100MB) into 
+        memory, use your best judgement.
+        """
 ```
 
 [Back to Top](#table-of-contents)
