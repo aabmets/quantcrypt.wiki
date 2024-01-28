@@ -209,7 +209,7 @@ assert a2.verified is True
 # The following line raises quantcrypt.errors.KDFWeakPasswordError:
 Argon2.Hash("my_weak_password")
 
-# You can disable the password minimum strength requirement:
+# You can disable the password minimum strength check:
 Argon2.Hash("my_weak_password", min_years=0)
 Argon2.Hash(b"my_weak_password")  # bytes
 ```
