@@ -16,8 +16,6 @@
 
 ## Key Encapsulation Mechanisms
 
-[Link to KEM Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem.py)
-
 ```python
 from quantcrypt.kem import Kyber
 
@@ -45,8 +43,6 @@ assert shared_secret_copy == shared_secret
 
 ## Digital Signature Schemes
 
-[Link to DSS Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py)
-
 ```python
 from quantcrypt.dss import Dilithium, Falcon, FastSphincs, SmallSphincs
 
@@ -72,8 +68,6 @@ dss.verify(public_key, message, signature)
 ## The Krypton Cipher
 
 ### Krypton for Basic Encryption
-
-[Link to Krypton Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton.py)
 
 ```python
 import secrets
@@ -103,8 +97,6 @@ assert plaintext_copy == plaintext
 
 
 ### KryptonFile for Symmetric File Encryption
-
-[Link to KryptonFile Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_file.py)
 
 ```python
 import secrets
@@ -137,8 +129,6 @@ plaintext_data = krypton.decrypt_to_memory(ciphertext_file)
 
 
 ### KryptonKEM for Asymmetric File Encryption
-
-[Link to KryptonKEM Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/cipher/krypton_kem.py)
 
 ```python
 from pathlib import Path
@@ -178,8 +168,6 @@ plaintext_data = krypton.decrypt_to_memory(secret_key, ciphertext_file)
 
 ### Argon2Hash for Comparing Password Hashes
 
-[Link to Argon2Hash Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L55)
-
 ```python
 from quantcrypt.kdf import Argon2
 
@@ -207,8 +195,6 @@ Argon2.Hash(b"my_weak_password")  # bytes
 
 ### Argon2Key for High-Cost Key Derivation
 
-[Link to Argon2Key Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/argon2_kdf.py#L133)
-
 ```python
 import secrets
 from quantcrypt.kdf import Argon2
@@ -228,8 +214,6 @@ krypton = Krypton(argon.secret_key)
 
 
 ### KKDF for Fast Key Derivation
-
-[Link to KKDF Source Code](https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/kdf/kmac_kdf.py)
 
 ```python
 import secrets
