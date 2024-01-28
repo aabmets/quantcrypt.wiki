@@ -16,7 +16,7 @@
     * [Argon2Hash](#argon2hash)
     * [Argon2Key](#argon2key)
     * [KKDF](#kkdf)
-5. [Utilities](#various-utils)
+5. [Utilities](#utilities)
     * [DecryptedFile](#decryptedfile)
     * [MemCost](#memcost)
     * [KDFParams](#kdfparams)
