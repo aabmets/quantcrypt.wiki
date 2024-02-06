@@ -1,6 +1,3 @@
-### WORK IN PROGRESS
-
-
 ## Table of Contents:
 
 1. [Code Examples](https://github.com/aabmets/quantcrypt/wiki/Code-Examples)
