@@ -46,7 +46,7 @@ class MLKEM_512(BaseKEM):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Kyber instance with C extension binaries."""
 
     @property
@@ -80,7 +80,7 @@ class MLKEM_768(BaseKEM):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Kyber instance with C extension binaries."""
 
     @property
@@ -114,7 +114,7 @@ class MLKEM_1024(BaseKEM):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Kyber instance with C extension binaries."""
 
     @property
@@ -150,7 +150,7 @@ class MLDSA_44(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Dilithium instance with C extension binaries."""
 
     @property
@@ -210,7 +210,7 @@ class MLDSA_65(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Dilithium instance with C extension binaries."""
 
     @property
@@ -270,7 +270,7 @@ class MLDSA_87(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Dilithium instance with C extension binaries."""
 
     @property
@@ -330,7 +330,7 @@ class FALCON_512(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Falcon instance with C extension binaries."""
 
     @property
@@ -390,7 +390,7 @@ class FALCON_1024(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the Falcon instance with C extension binaries."""
 
     @property
@@ -450,7 +450,7 @@ class FAST_SPHINCS(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the FastSphincs instance with C extension binaries."""
 
     @property
@@ -510,7 +510,7 @@ class SMALL_SPHINCS(BaseDSS):
     variant: PQAVariant
     spec: AlgoSpec
 
-    def __init__(self, variant: PQAVariant = None) -> None:
+    def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
         """Initializes the SmallSphincs instance with C extension binaries."""
 
     @property
