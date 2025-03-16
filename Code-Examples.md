@@ -19,10 +19,10 @@
 ## Key Encapsulation Mechanisms
 
 ```python
-from quantcrypt.kem import Kyber
+from quantcrypt.kem import MLKEM_1024
 
 # First, we create an instance of a KEM algorithm.
-kem = Kyber()
+kem = MLKEM_1024()
 
 # Next, we generate a PK and SK pair.
 public_key, secret_key = kem.keygen()
@@ -48,11 +48,11 @@ assert shared_secret_copy == shared_secret
 #### Sign and Verify Arbitrary Data
 
 ```python
-from quantcrypt.dss import Dilithium
+from quantcrypt.dss import MLDSA_87
 
 # First, we create an instance of a DSS algorithm
 # and also define a message to be signed.
-dss = Dilithium()
+dss = MLDSA_87()
 message = b'Hello World'
 
 # Next, we generate a PK and SK pair.
@@ -69,11 +69,11 @@ dss.verify(public_key, message, signature)
 
 ```python
 from pathlib import Path
-from quantcrypt.dss import Dilithium
+from quantcrypt.dss import MLDSA_87
 
 # First, we create an instance of a DSS algorithm 
 # and obtain a path to the file to be signed.
-dss = Dilithium()
+dss = MLDSA_87()
 file_path = Path("/absolute/path/to/target/file.any")
 
 # Next, we generate a PK and SK pair.
@@ -157,16 +157,16 @@ plaintext_data = krypton.decrypt_to_memory(ciphertext_file)
 
 ```python
 from pathlib import Path
-from quantcrypt.kem import Kyber
+from quantcrypt.kem import MLKEM_1024
 from quantcrypt.cipher import KryptonKEM
 
 # First we instantiate the KEM algorithm to generate a keypair.
-kem = Kyber()
+kem = MLKEM_1024()
 public_key, secret_key = kem.keygen()
 
 # We need to provide KryptonKEM with the class of the 
 # KEM algorithm which was used to generate the keypair.
-krypton = KryptonKEM(Kyber)
+krypton = KryptonKEM(MLKEM_1024)
 
 # The plaintext file, which must exist, can be of any type and any size. 
 plaintext_file = Path("/absolute/path/to/plaintext_file.any")
