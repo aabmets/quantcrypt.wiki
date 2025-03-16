@@ -1,12 +1,17 @@
 ## Table of Contents
 
 1. [Key Encapsulation Mechanisms](#key-encapsulation-mechanisms)
-    * [Kyber](#kyber)
+    * [MLKEM_512](#MLKEM_512)
+    * [MLKEM_768](#MLKEM_768)
+    * [MLKEM_1024](#MLKEM_1024)
 2. [Digital Signature Schemes](#digital-signature-schemes)
-    * [Dilithium](#dilithium)
-    * [Falcon](#falcon)
-    * [FastSphincs](#fastsphincs)
-    * [SmallSphincs](#smallsphincs)
+    * [MLDSA_44](#MLDSA_44)
+    * [MLDSA_65](#MLDSA_65)
+    * [MLDSA_87](#MLDSA_87)
+    * [FALCON_512](#FALCON_512)
+    * [FALCON_1024](#FALCON_1024)
+    * [FAST_SPHINCS](#FAST_SPHINCS)
+    * [SMALL_SPHINCS](#SMALL_SPHINCS)
 3. [The Krypton Cipher](#the-krypton-cipher)
     * [Krypton](#Krypton)
     * [KryptonFile](#kryptonfile)
@@ -21,19 +26,93 @@
     * [MemCost](#memcost)
     * [KDFParams](#kdfparams)
     * [PQAVariant](#pqavariant)
+    * [PQAType](#pqatype)
+    * [AlgoSpec](#algospec)
+    * [SupportedAlgos](#supportedalgos)
     * [SignedFile](#signedfile)
     * [ChunkSize](#chunksize)
+    * [Target](#target)
+    * [Compiler](#compiler)
 
 <br/>
 
 
 ## Key Encapsulation Mechanisms
 
-### Kyber
+### MLKEM_512
 
 ```python
-class Kyber(BaseKEM):
+class MLKEM_512(BaseKEM):
     variant: PQAVariant
+    spec: AlgoSpec
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Kyber instance with C extension binaries."""
+
+    @property
+    def param_sizes(self) -> KEMParamSizes: 
+        """Returns the size of the params of this KEM algorithm."""
+
+    def keygen(self) -> tuple[bytes, bytes]: 
+        """Returns a tuple of public key and secret key bytes."""
+
+    def encaps(self, public_key: bytes) -> tuple[bytes, bytes]:
+        """Returns a tuple of ciphertext and shared secret bytes."""
+
+    def decaps(self, secret_key: bytes, cipher_text: bytes) -> bytes:
+        """Returns the bytes of the decapsulated shared secret."""
+
+    def armor(self, key_bytes: bytes) -> str:
+        """Returns a base64-encoded ASCII string of the key bytes."""
+
+    def dearmor(self, armored_key: str) -> bytes:
+        """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### MLKEM_768
+
+```python
+class MLKEM_768(BaseKEM):
+    variant: PQAVariant
+    spec: AlgoSpec
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Kyber instance with C extension binaries."""
+
+    @property
+    def param_sizes(self) -> KEMParamSizes: 
+        """Returns the size of the params of this KEM algorithm."""
+
+    def keygen(self) -> tuple[bytes, bytes]: 
+        """Returns a tuple of public key and secret key bytes."""
+
+    def encaps(self, public_key: bytes) -> tuple[bytes, bytes]:
+        """Returns a tuple of ciphertext and shared secret bytes."""
+
+    def decaps(self, secret_key: bytes, cipher_text: bytes) -> bytes:
+        """Returns the bytes of the decapsulated shared secret."""
+
+    def armor(self, key_bytes: bytes) -> str:
+        """Returns a base64-encoded ASCII string of the key bytes."""
+
+    def dearmor(self, armored_key: str) -> bytes:
+        """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### MLKEM_1024
+
+```python
+class MLKEM_1024(BaseKEM):
+    variant: PQAVariant
+    spec: AlgoSpec
 
     def __init__(self, variant: PQAVariant = None) -> None:
         """Initializes the Kyber instance with C extension binaries."""
@@ -64,11 +143,12 @@ class Kyber(BaseKEM):
 
 ## Digital Signature Schemes
 
-### Dilithium
+### MLDSA_44
 
 ```python
-class Dilithium(BaseDSS):
+class MLDSA_44(BaseDSS):
     variant: PQAVariant
+    spec: AlgoSpec
 
     def __init__(self, variant: PQAVariant = None) -> None:
         """Initializes the Dilithium instance with C extension binaries."""
@@ -90,7 +170,7 @@ class Dilithium(BaseDSS):
             signature: bytes, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Returns True on successful signature verification."""
 
     def sign_file(
@@ -98,7 +178,7 @@ class Dilithium(BaseDSS):
             secret_key: str | bytes, 
             data_file: str | Path, 
             callback: Optional[Callable] = None
-        ) -> SignedFile:
+    ) -> SignedFile:
         """Computes and signs the hash of the data file to generate the signature."""
 
     def verify_file(
@@ -109,7 +189,7 @@ class Dilithium(BaseDSS):
             callback: Optional[Callable] = None, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Verifies the signature against the computed hash of the data file."""
 
     def armor(self, key_bytes: bytes) -> str:
@@ -123,11 +203,132 @@ class Dilithium(BaseDSS):
 <br/><br/>
 
 
-### Falcon
+### MLDSA_65
 
 ```python
-class Falcon(BaseDSS):
+class MLDSA_65(BaseDSS):
     variant: PQAVariant
+    spec: AlgoSpec
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Dilithium instance with C extension binaries."""
+
+    @property
+    def param_sizes(self) -> DSSParamSizes: 
+        """Returns the size of the params of this DSS algorithm."""
+
+    def keygen(self) -> tuple[bytes, bytes]: 
+        """Returns a tuple of public key and secret key bytes."""
+
+    def sign(self, secret_key: bytes, message: bytes) -> bytes:
+        """Returns bytes of the generated signature."""
+
+    def verify(
+            self, 
+            public_key: bytes, 
+            message: bytes, 
+            signature: bytes, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Returns True on successful signature verification."""
+
+    def sign_file(
+            self, 
+            secret_key: str | bytes, 
+            data_file: str | Path, 
+            callback: Optional[Callable] = None
+    ) -> SignedFile:
+        """Computes and signs the hash of the data file to generate the signature."""
+
+    def verify_file(
+            self, 
+            public_key: str | bytes, 
+            data_file: str | Path, 
+            signature: bytes, 
+            callback: Optional[Callable] = None, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Verifies the signature against the computed hash of the data file."""
+
+    def armor(self, key_bytes: bytes) -> str:
+        """Returns a base64-encoded ASCII string of the key bytes."""
+
+    def dearmor(self, armored_key: str) -> bytes:
+        """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### MLDSA_87
+
+```python
+class MLDSA_87(BaseDSS):
+    variant: PQAVariant
+    spec: AlgoSpec
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Dilithium instance with C extension binaries."""
+
+    @property
+    def param_sizes(self) -> DSSParamSizes: 
+        """Returns the size of the params of this DSS algorithm."""
+
+    def keygen(self) -> tuple[bytes, bytes]: 
+        """Returns a tuple of public key and secret key bytes."""
+
+    def sign(self, secret_key: bytes, message: bytes) -> bytes:
+        """Returns bytes of the generated signature."""
+
+    def verify(
+            self, 
+            public_key: bytes, 
+            message: bytes, 
+            signature: bytes, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Returns True on successful signature verification."""
+
+    def sign_file(
+            self, 
+            secret_key: str | bytes, 
+            data_file: str | Path, 
+            callback: Optional[Callable] = None
+    ) -> SignedFile:
+        """Computes and signs the hash of the data file to generate the signature."""
+
+    def verify_file(
+            self, 
+            public_key: str | bytes, 
+            data_file: str | Path, 
+            signature: bytes, 
+            callback: Optional[Callable] = None, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Verifies the signature against the computed hash of the data file."""
+
+    def armor(self, key_bytes: bytes) -> str:
+        """Returns a base64-encoded ASCII string of the key bytes."""
+
+    def dearmor(self, armored_key: str) -> bytes:
+        """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### FALCON_512
+
+```python
+class FALCON_512(BaseDSS):
+    variant: PQAVariant
+    spec: AlgoSpec
 
     def __init__(self, variant: PQAVariant = None) -> None:
         """Initializes the Falcon instance with C extension binaries."""
@@ -149,7 +350,7 @@ class Falcon(BaseDSS):
             signature: bytes, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Returns True on successful signature verification."""
 
     def sign_file(
@@ -157,7 +358,7 @@ class Falcon(BaseDSS):
             secret_key: str | bytes, 
             data_file: str | Path, 
             callback: Optional[Callable] = None
-        ) -> SignedFile:
+    ) -> SignedFile:
         """Computes and signs the hash of the data file to generate the signature."""
 
     def verify_file(
@@ -168,7 +369,7 @@ class Falcon(BaseDSS):
             callback: Optional[Callable] = None, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Verifies the signature against the computed hash of the data file."""
 
     def armor(self, key_bytes: bytes) -> str:
@@ -182,11 +383,72 @@ class Falcon(BaseDSS):
 <br/><br/>
 
 
-### FastSphincs
+### FALCON_1024
 
 ```python
-class FastSphincs(BaseDSS):
+class FALCON_1024(BaseDSS):
     variant: PQAVariant
+    spec: AlgoSpec
+
+    def __init__(self, variant: PQAVariant = None) -> None:
+        """Initializes the Falcon instance with C extension binaries."""
+
+    @property
+    def param_sizes(self) -> DSSParamSizes: 
+        """Returns the size of the params of this DSS algorithm."""
+
+    def keygen(self) -> tuple[bytes, bytes]: 
+        """Returns a tuple of public key and secret key bytes."""
+
+    def sign(self, secret_key: bytes, message: bytes) -> bytes:
+        """Returns bytes of the generated signature."""
+
+    def verify(
+            self, 
+            public_key: bytes, 
+            message: bytes, 
+            signature: bytes, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Returns True on successful signature verification."""
+
+    def sign_file(
+            self, 
+            secret_key: str | bytes, 
+            data_file: str | Path, 
+            callback: Optional[Callable] = None
+    ) -> SignedFile:
+        """Computes and signs the hash of the data file to generate the signature."""
+
+    def verify_file(
+            self, 
+            public_key: str | bytes, 
+            data_file: str | Path, 
+            signature: bytes, 
+            callback: Optional[Callable] = None, 
+            *, 
+            raises: bool = True
+    ) -> bool:
+        """Verifies the signature against the computed hash of the data file."""
+
+    def armor(self, key_bytes: bytes) -> str:
+        """Returns a base64-encoded ASCII string of the key bytes."""
+
+    def dearmor(self, armored_key: str) -> bytes:
+        """Returns the key bytes from an armored key ASCII string."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### FAST_SPHINCS
+
+```python
+class FAST_SPHINCS(BaseDSS):
+    variant: PQAVariant
+    spec: AlgoSpec
 
     def __init__(self, variant: PQAVariant = None) -> None:
         """Initializes the FastSphincs instance with C extension binaries."""
@@ -208,7 +470,7 @@ class FastSphincs(BaseDSS):
             signature: bytes, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Returns True on successful signature verification."""
 
     def sign_file(
@@ -216,7 +478,7 @@ class FastSphincs(BaseDSS):
             secret_key: str | bytes, 
             data_file: str | Path, 
             callback: Optional[Callable] = None
-        ) -> SignedFile:
+    ) -> SignedFile:
         """Computes and signs the hash of the data file to generate the signature."""
 
     def verify_file(
@@ -227,7 +489,7 @@ class FastSphincs(BaseDSS):
             callback: Optional[Callable] = None, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Verifies the signature against the computed hash of the data file."""
 
     def armor(self, key_bytes: bytes) -> str:
@@ -241,11 +503,12 @@ class FastSphincs(BaseDSS):
 <br/><br/>
 
 
-### SmallSphincs
+### SMALL_SPHINCS
 
 ```python
-class SmallSphincs(BaseDSS):
+class SMALL_SPHINCS(BaseDSS):
     variant: PQAVariant
+    spec: AlgoSpec
 
     def __init__(self, variant: PQAVariant = None) -> None:
         """Initializes the SmallSphincs instance with C extension binaries."""
@@ -267,7 +530,7 @@ class SmallSphincs(BaseDSS):
             signature: bytes, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Returns True on successful signature verification."""
 
     def sign_file(
@@ -275,7 +538,7 @@ class SmallSphincs(BaseDSS):
             secret_key: str | bytes, 
             data_file: str | Path, 
             callback: Optional[Callable] = None
-        ) -> SignedFile:
+    ) -> SignedFile:
         """Computes and signs the hash of the data file to generate the signature."""
 
     def verify_file(
@@ -286,7 +549,7 @@ class SmallSphincs(BaseDSS):
             callback: Optional[Callable] = None, 
             *, 
             raises: bool = True
-        ) -> bool:
+    ) -> bool:
         """Verifies the signature against the computed hash of the data file."""
 
     def armor(self, key_bytes: bytes) -> str:
@@ -311,7 +574,7 @@ class Krypton:
             secret_key: bytes, 
             context: bytes = b'', 
             chunk_size: ChunkSize.Atd = None
-        ) -> None:
+    ) -> None:
         """
         Creates a new Krypton instance for encrypting and/or decrypting
         multiple messages with the same secret key and configuration.
@@ -353,7 +616,7 @@ class KryptonFile:
             context: bytes = b'', 
             callback: Optional[Callable] = None, 
             chunk_size: ChunkSize.Atd = None
-        ) -> None:
+    ) -> None:
         """
         Creates a new KryptonFile instance for encrypting and/or decrypting multiple
         files of arbitrary sizes with the same secret key using the same configuration.
@@ -364,7 +627,7 @@ class KryptonFile:
             data_file: str | Path, 
             output_file: str | Path, 
             header: bytes = b''
-        ) -> None:
+    ) -> None:
         """
         Reads plaintext from the `data_file` in chunks and encrypts them into
         ciphertext, writing the encrypted ciphertext chunks into the output_file.
@@ -375,7 +638,7 @@ class KryptonFile:
             self, 
             encrypted_file: str | Path, 
             output_file: str | Path
-        ) -> bytes:
+    ) -> bytes:
         """
         Reads ciphertext from the `encrypted_file` in chunks and decrypts them
         into plaintext, writing the decrypted plaintext chunks into the output_file.
@@ -407,7 +670,7 @@ class KryptonKEM:
             context: bytes = b"quantcrypt",
             callback: Optional[Callable] = None, 
             chunk_size: ChunkSize.Atd = None
-        ) -> None:
+    ) -> None:
         """
         Creates a new KryptonKEM instance for encrypting and/or decrypting
         multiple files of arbitrary sizes with KEM public and private keys
@@ -419,7 +682,7 @@ class KryptonKEM:
             public_key: str | bytes,
             data_file: str | Path, 
             output_file: str | Path
-        ) -> None:
+    ) -> None:
         """
         Encapsulates the provided public_key into a shared secret, which is
         transformed with Argon2.Key into a 64 byte key for the KryptonFile class.
@@ -433,7 +696,7 @@ class KryptonKEM:
             secret_key: str | bytes,
             encrypted_file: str | Path, 
             output_file: str | Path = None
-        ) -> bytes:
+    ) -> bytes:
         """
         Decapsulates the shared secret from the file metadata using the 
         provided KEM secret key, which is then transformed with Argon2.Key
@@ -446,7 +709,7 @@ class KryptonKEM:
             self, 
             secret_key: str | bytes, 
             encrypted_file: str | Path
-        ) -> DecryptedFile:
+    ) -> DecryptedFile:
         """
         Decapsulates the shared secret from the file metadata using the 
         provided KEM secret key, which is then transformed with Argon2.Key
@@ -490,7 +753,7 @@ class Argon2Hash(BaseArgon2):
             *,
             min_years: int = 1,
             params: KDFParams = None
-	) -> None:
+    ) -> None:
         """
         Computes the Argon2 hash immediately on class 
         instantiation using the provided parameters.
@@ -515,7 +778,7 @@ class Argon2Key(BaseArgon2):
             *,
             min_years: int = 10,
             params: KDFParams = None
-	) -> None:
+    ) -> None:
         """
         Computes the Argon2 derived secret key immediately on 
         class instantiation using the provided parameters.
@@ -537,7 +800,7 @@ class KKDF:
             num_keys: int = 1,
             salt: bytes = None,
             context: bytes = None
-	) -> tuple[bytes, ...]:
+    ) -> tuple[bytes, ...]:
         """
         Computes the KMAC-KDF derived secret keys immediately 
         on class instantiation using the provided parameters. 
@@ -595,7 +858,7 @@ class KDFParams(DotMap):
             time_cost: int,
             hash_len: int = 32,
             salt_len: int = 32
-        ) -> None:
+    ) -> None:
         """
         Custom parameters for altering the security
         level of key derivation functions.
@@ -609,9 +872,58 @@ class KDFParams(DotMap):
 ### PQAVariant
 
 ```python
-class PQAVariant(Enum):
-    CLEAN = "clean"
-    AVX2 = "avx2"
+class PQAVariant(ExtendedEnum):
+    REF = "clean"
+    OPT_AMD = "avx2"
+    OPT_ARM = "aarch64"
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### PQAType
+
+```python
+class PQAType(ExtendedEnum):
+    KEM = "crypto_kem"
+    DSS = "crypto_sign"
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### AlgoSpec
+
+```python
+@dataclass(frozen=True)
+class AlgoSpec:
+    type: PQAType
+    src_subdir: Path
+    pqclean_name: str
+    class_name: str
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### SupportedAlgos
+
+```python
+class AlgoSpecsList(list):
+    def pqclean_names(self: list[AlgoSpec]) -> list[str]:
+        """Returns the pqclean_names of all contained AlgoSpecs."""
+
+    def armor_names(self: list[AlgoSpec], pqa_type: PQAType | None = None) -> list[str]:
+        """Returns the armor_names of all contained AlgoSpecs. Permits filtering by PQAType."""
+
+    def filter(self, armor_names: list[str], invert: bool = False) -> list[AlgoSpec]:
+        """Returns specs which exist in armor_names. Can invert filtering behavior."""
+
+
+SupportedAlgos: AlgoSpecList[AlgoSpec]
 ```
 
 [Back to Top](#table-of-contents)
@@ -646,6 +958,45 @@ class ChunkSizeKB(dict):
 class ChunkSizeMB(dict):
     def __init__(self, size: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) -> None:
         """Converts the size input argument value of megabytes to bytes."""
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### Target
+
+```python
+@dataclass(frozen=True)
+class Target:
+    spec: const.AlgoSpec
+    variant: const.PQAVariant
+    source_dir: Path
+    required_flags: list[str]
+    accepted: bool
+```
+
+[Back to Top](#table-of-contents)
+<br/><br/>
+
+
+### Compiler
+
+```python
+class Compiler:
+    @classmethod
+    def run(cls,
+            target_variants: list[const.PQAVariant] = None,
+            target_algos: list[const.AlgoSpec] = None,
+            *,
+            in_subprocess: bool = False,
+            verbose: bool = False,
+            debug: bool = False,
+    ) -> subprocess.Popen | list[Target]:
+        """
+        Compiles the target variants of the target algorithms and stores the 
+        compiled binaries within the internals of the QuantCrypt library.
+        """
 ```
 
 [Back to Top](#table-of-contents)
