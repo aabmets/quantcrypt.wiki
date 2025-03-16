@@ -9,11 +9,11 @@ All links refer into the `quantcrypt/internal` subpath.
   </tr>
   <tr>
     <td>KEM</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem.py">pqa/kem.py</a></td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/kem_algos.py">pqa/kem_algos.py</a></td>
   </tr>
   <tr>
     <td>DSS</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss.py">pqa/dss.py</a></td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/dss_algos.py">pqa/dss_algos.py</a></td>
   </tr>
 </table>
 
@@ -84,7 +84,19 @@ All links refer into the `quantcrypt/internal` subpath.
   </tr>
   <tr>
     <td>PQAVariant</td>
-    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/pqa/common.py">pqa/common.py</a></td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/constants.py">constants.py</a></td>
+  </tr>
+  <tr>
+    <td>PQAType</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/constants.py">constants.py</a></td>
+  </tr>
+  <tr>
+    <td>AlgoSpec</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/constants.py">constants.py</a></td>
+  </tr>
+  <tr>
+    <td>SupportedAlgos</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/constants.py">constants.py</a></td>
   </tr>
   <tr>
     <td>SignedFile</td>
@@ -93,5 +105,13 @@ All links refer into the `quantcrypt/internal` subpath.
   <tr>
     <td>ChunkSize</td>
     <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/chunksize.py">chunksize.py</a></td>
+  </tr>
+  <tr>
+    <td>Target</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/compiler.py">compiler.py</a></td>
+  </tr>
+  <tr>
+    <td>Compiler</td>
+    <td><a href="https://github.com/aabmets/quantcrypt/blob/main/quantcrypt/internal/compiler.py">compiler.py</a></td>
   </tr>
 </table>
