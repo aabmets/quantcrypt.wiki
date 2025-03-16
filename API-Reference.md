@@ -154,7 +154,8 @@ class MLDSA_44(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Dilithium instance with C extension binaries."""
+        """Initializes the MLDSA_44 digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -214,7 +215,8 @@ class MLDSA_65(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Dilithium instance with C extension binaries."""
+        """Initializes the MLDSA_65 digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -274,7 +276,8 @@ class MLDSA_87(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Dilithium instance with C extension binaries."""
+        """Initializes the MLDSA_87 digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -334,7 +337,8 @@ class FALCON_512(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Falcon instance with C extension binaries."""
+        """Initializes the FALCON_512 digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -394,7 +398,8 @@ class FALCON_1024(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Falcon instance with C extension binaries."""
+        """Initializes the FALCON_1024 digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -454,7 +459,8 @@ class FAST_SPHINCS(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the FastSphincs instance with C extension binaries."""
+        """Initializes the FAST_SPHINCS digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
@@ -514,7 +520,8 @@ class SMALL_SPHINCS(BaseDSS):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the SmallSphincs instance with C extension binaries."""
+        """Initializes the SMALL_SPHINCS digital signature scheme algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> DSSParamSizes: 
