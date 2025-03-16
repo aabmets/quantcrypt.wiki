@@ -47,7 +47,8 @@ class MLKEM_512(BaseKEM):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Kyber instance with C extension binaries."""
+        """Initializes the MLKEM_512 key encapsulation mechanism algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> KEMParamSizes: 
@@ -81,7 +82,8 @@ class MLKEM_768(BaseKEM):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Kyber instance with C extension binaries."""
+        """Initializes the MLKEM_768 key encapsulation mechanism algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> KEMParamSizes: 
@@ -115,7 +117,8 @@ class MLKEM_1024(BaseKEM):
     spec: AlgoSpec
 
     def __init__(self, variant: const.PQAVariant = None, *, allow_fallback: bool = True) -> None:
-        """Initializes the Kyber instance with C extension binaries."""
+        """Initializes the MLKEM_1024 key encapsulation mechanism algorithm
+        instance with compiled C extension binaries."""
 
     @property
     def param_sizes(self) -> KEMParamSizes: 
