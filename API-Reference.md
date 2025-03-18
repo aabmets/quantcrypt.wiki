@@ -31,6 +31,7 @@
     * [SupportedAlgos](#supportedalgos)
     * [SignedFile](#signedfile)
     * [ChunkSize](#chunksize)
+6. [Compilation Tools](#compilation-tools)
     * [Target](#target)
     * [Compiler](#compiler)
 
@@ -973,6 +974,8 @@ class ChunkSizeMB(dict):
 [Back to Top](#table-of-contents)
 <br/><br/>
 
+
+## Compilation Tools
 
 ### Target
 
